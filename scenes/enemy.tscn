@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://3w0akomg5ig0"]
+
+[ext_resource type="Script" uid="uid://byysbro2ue3m" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://dpqknx3jtapea" path="res://assets/models/monsters/soldier.glb" id="2_4ra3w"]
+[ext_resource type="PackedScene" uid="uid://bjgqhihvcgvga" path="res://scenes/blaster_bolt.tscn" id="2_5uy6h"]
+[ext_resource type="AudioStream" uid="uid://123p70cv7v8n" path="res://assets/audio/BLASTF1A.WAV" id="3_c4w8v"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dwfrr"]
+radius = 15.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dwfrr"]
+radius = 0.45
+height = 2.1
+
+[node name="EnemyBody" type="CharacterBody3D" unique_id=260116132]
+script = ExtResource("1_md0e3")
+projectile_scene = ExtResource("2_5uy6h")
+shoot_sound_stream = ExtResource("3_c4w8v")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=960945170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+target_position = Vector3(0, 0, 0)
+
+[node name="PlayerDetection" type="Area3D" parent="." unique_id=797086311]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetection" unique_id=765916904]
+shape = SubResource("SphereShape3D_dwfrr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1959926797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_dwfrr")
+
+[node name="soldier" parent="." unique_id=196568113 instance=ExtResource("2_4ra3w")]
+transform = Transform3D(-1.5736099e-09, 0, 0.036, 0, 0.036, 0, -0.036, 0, -1.5736099e-09, 0, 0.9, 0)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2014971163]
+
+[node name="EndOfGun" type="Marker3D" parent="." unique_id=1894266480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3340025, 1.4614197, 0.4942001)
+
+[node name="Cooldown" type="Timer" parent="." unique_id=593812125]
+one_shot = true
+
+[node name="PatrolTimer" type="Timer" parent="." unique_id=1183203083]
+wait_time = 2.0
+one_shot = true
+
+[node name="NavigationTimer" type="Timer" parent="." unique_id=887509575]
+wait_time = 5.0
+one_shot = true
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=464791077]
+
+[connection signal="body_entered" from="PlayerDetection" to="." method="_on_player_detection_body_entered"]
+[connection signal="body_exited" from="PlayerDetection" to="." method="_on_player_detection_body_exited"]
+[connection signal="timeout" from="PatrolTimer" to="." method="_on_patrol_timer_timeout"]
+[connection signal="timeout" from="NavigationTimer" to="." method="_on_navigation_timer_timeout"]

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dgcto7lptu1pl"]
+
+[ext_resource type="AudioStream" uid="uid://123p70cv7v8n" path="res://assets/audio/BLASTF1A.WAV" id="1_mm78n"]
+[ext_resource type="PackedScene" uid="uid://e2241uikcbq7" path="res://assets/models/weapons player/v_blast.glb" id="2_whgbl"]
+[ext_resource type="PackedScene" uid="uid://bjgqhihvcgvga" path="res://scenes/blaster_bolt.tscn" id="3_7x2x8"]
+[ext_resource type="PackedScene" uid="uid://brgpq5dld8myg" path="res://assets/models/weapons ground/g_blast.glb" id="3_whgbl"]
+[ext_resource type="Script" uid="uid://ddkgxhfhuku18" path="res://scripts/weapon_data.gd" id="5_7x2x8"]
+
+[resource]
+script = ExtResource("5_7x2x8")
+model_glb = ExtResource("2_whgbl")
+pickup_model = ExtResource("3_whgbl")
+damage = 5.0
+projectile_scene = ExtResource("3_7x2x8")
+fire_sound = ExtResource("1_mm78n")
+infinite_ammo = true
+model_scale = Vector3(0.03, 0.03, 0.03)
+position_offset = Vector3(0.15, -0.15, -0.3)
+muzzle_offset = Vector3(0.403, -0.23, -1.18)

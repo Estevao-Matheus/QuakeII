@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cnurrjih2a8li"]
+
+[ext_resource type="PackedScene" uid="uid://rk00ta54wiyu" path="res://scenes/player.tscn" id="1_2q6dc"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_46i3k"]
+size = Vector2(10, 10)
+orientation = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2q6dc"]
+points = PackedVector3Array(-5, 0, -5, -5, 0, 5, 5, 0, -5, 5, 0, 5)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l68nk"]
+
+[sub_resource type="Sky" id="Sky_hxn5s"]
+sky_material = SubResource("ProceduralSkyMaterial_l68nk")
+
+[sub_resource type="Environment" id="Environment_dwfrr"]
+background_mode = 2
+sky = SubResource("Sky_hxn5s")
+
+[node name="Node3D" type="Node3D" unique_id=412484064]
+
+[node name="Player" parent="." unique_id=262869753 instance=ExtResource("1_2q6dc")]
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1448928086]
+mesh = SubResource("QuadMesh_46i3k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=447804492]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1173992476]
+shape = SubResource("ConvexPolygonShape3D_2q6dc")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1223989221]
+environment = SubResource("Environment_dwfrr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1318670166]
+transform = Transform3D(0.7008384, 0, -0.71332014, -0.5109703, 0.697765, -0.5020293, 0.4977298, 0.7163268, 0.4890205, 2.853288, 4.0411043, 1.3327718)

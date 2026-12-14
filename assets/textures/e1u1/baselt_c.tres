@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ds1l3jtqtxrir"]
+
+[ext_resource type="Texture2D" uid="uid://pn8hgv6onqwm" path="res://assets/textures/e1u1/baselt_c.png" id="1_p6gqa"]
+
+[resource]
+albedo_texture = ExtResource("1_p6gqa")
+metallic_specular = 0.0
+texture_filter = 2

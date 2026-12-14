@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bs0nnhcqs514e"]
+
+[ext_resource type="Script" uid="uid://dfqif73oqmty6" path="res://scripts/weapon_pickup.gd" id="1_8i8db"]
+[ext_resource type="AudioStream" uid="uid://b7ryywrsejkmo" path="res://assets/audio/w_pkup.wav" id="2_qjt78"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dwfrr"]
+radius = 1.0
+
+[node name="WeaponPickup" type="Area3D" unique_id=1901069836]
+script = ExtResource("1_8i8db")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1189762415]
+shape = SubResource("SphereShape3D_dwfrr")
+
+[node name="ModelAnchor" type="Node3D" parent="." unique_id=1671594638]
+
+[node name="PickupSound" type="AudioStreamPlayer3D" parent="." unique_id=1307130742]
+stream = ExtResource("2_qjt78")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

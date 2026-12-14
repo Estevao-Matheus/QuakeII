@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://rk00ta54wiyu"]
+
+[ext_resource type="Script" uid="uid://umbv7q566cuk" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://d2plgpp8m0rcr" path="res://scripts/weapons.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://ddkgxhfhuku18" path="res://scripts/weapon_data.gd" id="3_dqkch"]
+[ext_resource type="Resource" uid="uid://dgcto7lptu1pl" path="res://blaster.tres" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://dkd0t75oy4kn" path="res://assets/images/muzzle_flash_fire.png" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://0tuq1yliv6cy" path="res://scenes/hud.tscn" id="7_fjrip"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dwfrr"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qlg0r"]
+angle_min = -360.0
+angle_max = 360.00003
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.29999998
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjrip"]
+transparency = 4
+blend_mode = 1
+albedo_color = Color(1, 0.6666667, 0.13333334, 1)
+albedo_texture = ExtResource("6_tuyoq")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tuyoq"]
+material = SubResource("StandardMaterial3D_fjrip")
+height = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dwfrr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxn5s"]
+albedo_color = Color(1, 0, 1, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=262869753]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1645807224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_dwfrr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=192374515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9144802, -0.18551296)
+near = 0.01
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1452322989]
+target_position = Vector3(0, 0, -100)
+
+[node name="Weapons" type="Node3D" parent="Camera3D" unique_id=1186168090]
+script = ExtResource("2_g2els")
+available_weapons = Array[ExtResource("3_dqkch")]([ExtResource("4_qlg0r")])
+
+[node name="MuzzlePoint" type="Marker3D" parent="Camera3D/Weapons" unique_id=927798638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31996155, -0.2354232, -0.96293634)
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Camera3D/Weapons/MuzzlePoint" unique_id=2074580017]
+visible = false
+light_color = Color(1, 0.6666667, 0.2, 1)
+light_energy = 4.0
+
+[node name="MuzzleParticles" type="GPUParticles3D" parent="Camera3D/Weapons/MuzzlePoint" unique_id=279313805]
+emitting = false
+amount = 5
+lifetime = 0.04
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qlg0r")
+draw_pass_1 = SubResource("CapsuleMesh_tuyoq")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Camera3D/Weapons" unique_id=475528779]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=845008323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_dwfrr")
+surface_material_override/0 = SubResource("StandardMaterial3D_hxn5s")
+
+[node name="AudioListener3D" type="AudioListener3D" parent="." unique_id=2085178117]
+
+[node name="HUD" parent="." unique_id=2093653062 instance=ExtResource("7_fjrip")]
